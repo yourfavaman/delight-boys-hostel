@@ -1,0 +1,310 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+/* =========================================================
+   DELIGHT BOYS HOSTEL
+   Premium Design System
+   ========================================================= */
+
+@theme {
+  /* -------------------------------------------------------
+     TYPOGRAPHY
+  ------------------------------------------------------- */
+
+  --font-sans: 'Inter', sans-serif;
+  --font-serif: 'Playfair Display', serif;
+
+
+  /* -------------------------------------------------------
+     CORE COLORS
+  ------------------------------------------------------- */
+
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+
+
+  /* -------------------------------------------------------
+     UI COLORS
+  ------------------------------------------------------- */
+
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+
+  /* -------------------------------------------------------
+     DELIGHT BRAND PALETTE
+  ------------------------------------------------------- */
+
+  --color-delight-lavender: hsl(var(--delight-lavender));
+  --color-delight-softPink: hsl(var(--delight-softPink));
+  --color-delight-peach: hsl(var(--delight-peach));
+
+
+  /* -------------------------------------------------------
+     LEGACY ZAYNOOR COLORS
+     
+     Kept so old components do not break.
+     You can remove these later when all old classes
+     have been replaced.
+  ------------------------------------------------------- */
+
+  --color-zaynoor-lavender: hsl(var(--zaynoor-lavender));
+  --color-zaynoor-softPink: hsl(var(--zaynoor-softPink));
+  --color-zaynoor-peach: hsl(var(--zaynoor-peach));
+}
+
+
+/* =========================================================
+   LIGHT THEME
+   ========================================================= */
+
+:root {
+
+  /* -------------------------------------------------------
+     MAIN
+  ------------------------------------------------------- */
+
+  --background: 210 40% 98%;
+  --foreground: 222 47% 11%;
+
+
+  /* -------------------------------------------------------
+     PRIMARY
+     
+     Deep navy/blue = trust + professionalism
+  ------------------------------------------------------- */
+
+  --primary: 221 83% 32%;
+  --primary-foreground: 0 0% 100%;
+
+
+  /* -------------------------------------------------------
+     SECONDARY
+  ------------------------------------------------------- */
+
+  --secondary: 210 40% 96%;
+  --secondary-foreground: 222 47% 11%;
+
+
+  /* -------------------------------------------------------
+     CARDS
+  ------------------------------------------------------- */
+
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 11%;
+
+
+  /* -------------------------------------------------------
+     MUTED
+  ------------------------------------------------------- */
+
+  --muted: 210 40% 96%;
+  --muted-foreground: 215 16% 47%;
+
+
+  /* -------------------------------------------------------
+     ACCENT
+     
+     Bright but elegant blue
+  ------------------------------------------------------- */
+
+  --accent: 213 94% 68%;
+  --accent-foreground: 222 47% 11%;
+
+
+  /* -------------------------------------------------------
+     DESTRUCTIVE
+  ------------------------------------------------------- */
+
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 100%;
+
+
+  /* -------------------------------------------------------
+     BORDERS / INPUTS
+  ------------------------------------------------------- */
+
+  --border: 214 32% 91%;
+  --input: 214 32% 91%;
+  --ring: 221 83% 53%;
+
+
+  /* =======================================================
+     DELIGHT COLORS
+  ======================================================= */
+
+  /* Soft luxury lavender */
+  --delight-lavender: 230 80% 96%;
+
+  /* Very soft warm pink */
+  --delight-softPink: 340 80% 97%;
+
+  /* Warm peach */
+  --delight-peach: 28 100% 95%;
+
+
+  /* =======================================================
+     OLD ZAYNOOR COLORS
+     
+     Preserved for compatibility
+  ======================================================= */
+
+  --zaynoor-lavender: 230 80% 96%;
+  --zaynoor-softPink: 340 80% 97%;
+  --zaynoor-peach: 28 100% 95%;
+}
+
+
+/* =========================================================
+   GLOBAL BASE
+   ========================================================= */
+
+@layer base {
+
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+
+    background: hsl(var(--background));
+    color: hsl(var(--foreground));
+
+    font-family: var(--font-sans);
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-serif);
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  img {
+    max-width: 100%;
+    display: block;
+  }
+}
+
+
+/* =========================================================
+   WEBSITE SECTION SYSTEM
+   ========================================================= */
+
+@layer components {
+
+  .container-section {
+    width: 100%;
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .heading-secondary {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.15;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: hsl(var(--foreground));
+  }
+
+  .circle-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+  }
+}
+
+
+/* =========================================================
+   RESPONSIVE SPACING
+   ========================================================= */
+
+@media (max-width: 1024px) {
+
+  .container-section {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+}
+
+
+@media (max-width: 640px) {
+
+  .container-section {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+}
+
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+
+:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 3px;
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
